@@ -82,7 +82,7 @@ canvas{image-rendering:pixelated}
 
 <style>
 #proj{position:fixed;inset:0;z-index:20;background:#000;color:#fff;overflow:auto;outline:0;display:flex;flex-direction:column;padding:48px var(--in) 18px}
-#proj .top{position:absolute}
+#proj .top{position:absolute}#proj{scrollbar-width:thin;scrollbar-color:#fff #000}
 #screen{flex:1 1 auto;min-height:220px;display:grid;place-items:center}
 #screen .pic{background:#111;pointer-events:auto;cursor:pointer}
 #rail{position:relative;height:88px;flex:none}
@@ -350,7 +350,7 @@ const place=o=>{const [x,y,k]=o.p[mode()],u=bed.clientWidth/100,w=k*u,at=v=>Math
 const flow=()=>{const L=tiles.filter(o=>'by' in o).sort((a,b)=>a.by-b.by),gap=small()?34:44,done=[];for(const o of L){const n=o.el.querySelector('span');o.cw=Math.max(o.w,n.offsetWidth);o.ch=n.offsetHeight;o.ty=o.by;for(const p of done)if(o.bx<p.bx+p.cw+8&&p.bx<o.bx+o.cw+8)o.ty=Math.max(o.ty,p.ty+p.h+p.ch+gap);o.ty=Math.ceil(o.ty/PX)*PX;o.el.style.top=o.ty+'px';done.push(o)}
  stage.style.height=Math.max(...L.map(o=>o.ty+o.h+o.ch))+(small()?190:230)+'px'};
 const near=new IntersectionObserver(l=>l.forEach(e=>{const o=tiles.find(o=>o.el===e.target);o.near=e.isIntersecting;run(o);if(o.near&&o.shown!==undefined&&$('load').hidden)sharp(o)}),{root:bed,rootMargin:'40% 0px'});
-const run=o=>{const v=o.pic.vid;if(!v)return;if(o.near&&!cur&&!still){v.preload='auto';v.play().then(()=>{if(!$('load').hidden)v.pause()}).catch(()=>{})}else if(o.near)v.preload='auto';else v.pause()};
+const run=o=>{const v=o.pic.vid;if(!v)return;if(o.near&&!cur&&!still){v.preload='auto';v.play().then(()=>setTimeout(()=>{if(!$('load').hidden)v.pause()},1100)).catch(()=>{})}else if(o.near)v.preload='auto';else v.pause()};
 /* under the mouse the pixels open and the real, sharp film shows */
 const hover=matchMedia('(hover:hover)').matches;
 /* sharp films download one by one after the page has settled, whole, so they can start at any second */
